@@ -1,432 +1,247 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LA ESCALERA</title>
-    <link rel="stylesheet" href="css/estilos.css">
+    <title>La Escalera — Remaster</title>
     <link rel="icon" href="img/objetivo.icon">
-    <script src="js/script.js"></script>
-    <link rel="stylesheet" href="bootstrap/css/bootstrap.css">
-    <script src="bootstrap/js/bootstrap.bundle.js"></script>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script defer src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script defer src="js/config.js"></script>
+    <script defer src="js/audio.js"></script>
+    <script defer src="js/board.js"></script>
+    <script defer src="js/game.js"></script>
 </head>
-<body onclick="musica.play();">
-    <div class="container-fluid tabalaJugeo">
-        <div class="container-xxl">
-            <div class="col-12 row">
-               <div class="col-2">
-                    <div class="row">
-                        <div class="col-12 home casa">
-                            <a href="index.html"><img src="img/casa.png" alt=""></a>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-12 imagen-locarIz">
-                            <img src="img/serpientes.png" alt="">
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-12 movimi_rib">
-                            <div class="col-12 jugadores-caja">
-                                <button class="jugadores">JUGADORES</button>
-                            </div>
-                            <div class="col-12 fichas" id="casilla-0">
-                                <img src="img/ficha1.png" alt="Ficha1" class="ficha1">
-                                <img src="img/ficha2.png" alt="">
-                                <img src="img/ficha3.png" alt="">
-                                <img src="img/ficha4.png" alt="">
-                            </div>
-                        </div>
-                    </div>
-               </div>
-                <div class="col-7 caja-juegoPrin">
-                    <img src="img/esacaleras-1.png" alt="" class="escaleras-3">
-                    <img src="img/culebrita-4.png" alt="culebra/mediana" class="culebrita-5">
-                    <img src="img/culebrita-2.png" alt="" class="culebrita-3">
-                    <img src="img/esacaleras-2.png" alt="" class="escalera-4"> 
-                    <img src="img/culebrita-3.png" alt="culebrita" class="culebra-2">
-                    <img src="img/culebrita-4.png" alt="" class="culebra-85">
-                    <img src="img/esacaleras-2.png" alt="" class="escalera-89">
-                    <img src="img/esacaleras-2.png" alt="escalera/corta" class="escalera-2">
-                    <div class="row filas">
-                         <div class="col-1 caja-1 numeros ganador" id="casilla-100">
-                            100
-                         </div>
-                         <div class="col-1 caja-2 numeros3 principio" id="casilla-99">
-                            99
-                         </div>
-                         <div class="col-1 caja-3 numeros" id="casilla-98">
-                            98
-                         </div>
-                         <div class="col-1 caja-1 numeros retrocede5" id="casilla-97">
-                            97
-                         </div>
-                         <div class="col-1 caja-2 numeros2" id="casilla-96">
-                            96
-                         </div>
-                         <div class="col-1 caja-3 numeros" id="casilla-95">
-                            95
-                         </div>
-                         <div class="col-1 caja-1 numeros" id="casilla-94">
-                            94
-                         </div>
-                         <div class="col-1 caja-2 numeros2" id="casilla-93">
-                            93
-                         </div>
-                         <div class="col-1 caja-3 numeros retrocede10" id="casilla-92">
-                            92
-                         </div>
-                         <div class="col-1 caja-1 numeros" id="casilla-91">
-                            91
-                         </div>
-                        
-                    </div>
-                    <div class="row">
-                       
-                        <div class="col-1 caja-3 numeros" id="casilla-81">
-                           81
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-82">
-                           82
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-83">
-                           83
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-84">
-                           84
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-85">
-                           85
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-86">
-                           86
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-87">
-                           87
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-88">
-                           88
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-89">
-                           89
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-90">
-                           90
-                        </div>
-                        
-                    </div>
-                    <div class="row">
-                        
-                        <div class="col-1 caja-1 numeros principio" id="casilla-80">
-                           80
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-79">
-                           79
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-78">
-                           78
-                        </div>
-                        <div class="col-1 caja-1 numeros avanza5" id="casilla-77">
-                           77
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-76">
-                           76
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-75">
-                           75
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-74">
-                           74
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-73">
-                           73
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-72">
-                           72
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-71">
-                           71
-                        </div>
-                        
-                    </div>
-                    <div class="row">
-                       
-                        <div class="col-1 caja-3 numeros" id="casilla-61">
-                           61
-                        </div>
-                        <div class="col-1 caja-1 numeros avanza5" id="casilla-62">
-                           62
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-63">
-                           63
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-64">
-                           64
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-65">
-                           65
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-66">
-                           66
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-67">
-                           67
-                        </div>
-                        <div class="col-1 caja-1 numeros retrocede10" id="casilla-68">
-                           68
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-69">
-                           69
-                        </div>
-                        <div class="col-1 caja-3 numeros retrocede5" id="casilla-70">
-                           70
-                        </div>
-                        
-                    </div>
-                    <div class="row">
-                      
-                        <div class="col-1 caja-1 numeros" id="casilla-60">
-                           60
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-59">
-                           59
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-58">
-                           58
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-57">
-                           57
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-56">
-                           56
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-55">
-                           55
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-54">
-                           54
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-53">
-                           53
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-52">
-                           52
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-51">
-                           51
-                        </div>
-                        
-                    </div>
-                    <div class="row">
-                       
-                        <div class="col-1 caja-3 numeros" id="casilla-41">
-                           41
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-42">
-                           42
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-43">
-                           43
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-44">
-                           44
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-45">
-                           45
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-46">
-                           46
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-47">
-                           47
-                        </div>
-                        <div class="col-1 caja-1 numeros principio" id="casilla-48">
-                           48
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-49">
-                           49
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-50">
-                           50
-                        </div>
-                        
-                    </div>
-                    <div class="row">
-                       
-                        <div class="col-1 caja-1 numeros" id="casilla-40">
-                           40
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-39">
-                           39
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-38">
-                           38
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-37">
-                           37
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-36">
-                           36
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-35">
-                           35
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-34">
-                           34
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-33">
-                           33
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-32">
-                           32
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-31">
-                           31
-                        </div>
-                       
-                    </div>
-                    <div class="row">
-                       
-                        <div class="col-1 caja-3 numeros" id="casilla-21"> 
-                           21
-                        </div>
-                        <div class="col-1 caja-1 numeros avanza5" id="casilla-22">
-                           22
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-23">
-                           23
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-24">
-                           24
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-25">
-                           25
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-26">
-                           26
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-27">
-                           27
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-28">
-                           28
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-29">
-                           29
-                        </div>
-                        <div class="col-1 caja-3 numeros retrocede10" id="casilla-30">
-                           30
-                        </div>
-                        
-                    </div>
-                    <div class="row">
-                        
-                        <div class="col-1 caja-1 numeros" id="casilla-20">
-                           20
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-19">
-                           19
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-18">
-                           18
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-17">
-                           17
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-16">
-                           16
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-15">
-                           15
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-14">
-                           14
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-13">
-                           13
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-12">
-                           12
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-11">
-                           11
-                        </div>
-                    
-                    </div>
-                    <div class="row">
-                        
-                        <div class="col-1 caja-3 numeros" id="casilla-1">
-                           1
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-2">
-                           2
-                        </div>
-                        <div class="col-1 caja-2 numeros2 avanza10" id="casilla-3">
-                           3
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-4">
-                           4
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-5">
-                           5
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-6">
-                           6
-                            
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-7">
-                           7
-                        </div>
-                        <div class="col-1 caja-1 numeros" id="casilla-8">
-                           8
-                        </div>
-                        <div class="col-1 caja-2 numeros2" id="casilla-9">
-                           9
-                        </div>
-                        <div class="col-1 caja-3 numeros" id="casilla-10">
-                           10
-                        </div>
-                        
+<body class="page-game">
+    <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+    <div class="game-backdrop">
+        <!-- Barra superior de navegación y audio -->
+        <header class="game-topbar py-2 px-3">
+            <div class="container-xxl d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <a href="index.html" class="btn-icon-nav" title="Volver al inicio">
+                        <img src="img/casa.png" alt="Inicio">
+                        <span class="d-none d-sm-inline">Inicio</span>
+                    </a>
+                    <span class="badge-remaster d-none d-md-inline-flex">SERPIENTES Y ESCALERAS</span>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <button id="btn-toggle-music" type="button" class="btn-audio-pill" title="Música de fondo">
+                        <span id="music-icon">🎵</span>
+                        <span class="d-none d-sm-inline">Música</span>
+                    </button>
+                    <button id="btn-toggle-sfx" type="button" class="btn-audio-pill" title="Efectos de sonido">
+                        <span id="sfx-icon">🔊</span>
+                        <span class="d-none d-sm-inline">Efectos</span>
+                    </button>
+                    <select id="select-track" class="form-select form-select-sm bg-dark text-light border-warning w-auto" aria-label="Seleccionar pista musical" title="Cambiar música de fondo"></select>
+                    <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.7" class="form-range d-none d-lg-block" style="width: 84px;" aria-label="Volumen" title="Volumen">
+                    <button type="button" class="btn-icon-nav" data-bs-toggle="modal" data-bs-target="#helpModal" title="Ver reglas sin perder la partida">
+                        <img src="img/ayuda.png" alt="Ayuda">
+                        <span class="d-none d-sm-inline">Reglas</span>
+                    </button>
                 </div>
             </div>
-            <div class="col-3 lateral-derecho">
-                <div class="col-12">
-                    <div class="row">
-                        <div class="col-6"></div>
-                        <div class="col-6 ayuda">
-                            <a href="ayuda.html"><img src="img/ayuda.png" alt=""></a>
+        </header>
+
+        <!-- Área principal del juego -->
+        <main class="game-main container-xxl">
+            <div class="game-layout">
+                <!-- Columna izquierda: Jugadores y configuración -->
+                <aside class="panel-players glass-panel p-3 d-flex flex-column gap-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="panel-heading">Jugadores</span>
+                        <span id="turn-counter" class="badge bg-dark border border-warning text-warning">Turno 1</span>
+                    </div>
+
+                    <div id="player-roster" class="player-roster"></div>
+
+                    <div class="d-grid gap-2 mt-1">
+                        <button id="btn-open-setup" type="button" class="btn-jugadores-cloud">
+                            👥 JUGADORES / MODO
+                        </button>
+                        <button id="btn-restart-match" type="button" class="btn btn-outline-warning btn-sm fw-bold rounded-3">
+                            🔄 Reiniciar partida
+                        </button>
+                    </div>
+
+                    <div class="text-center pt-1">
+                        <img src="img/serpientes.png" alt="Serpiente decorativa" class="side-snake-deco img-fluid">
+                    </div>
+                </aside>
+
+                <!-- Columna central: Tablero 10x10 responsive -->
+                <section class="panel-board" aria-label="Tablero de juego">
+                    <div class="board-frame">
+                        <div class="board-stage">
+                            <div id="board-grid" class="board-grid"></div>
+                            <div id="board-overlays" class="board-overlays"></div>
+                            <svg id="board-svg" class="board-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                            <div id="board-tokens" class="board-tokens"></div>
+                            <div id="board-popups" class="board-popups"></div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-12 imagen-lateral">
-                            <img src="img/lateral-1.png" alt="">
+                </section>
+
+                <!-- Columna derecha: Dado, botón tirar e historial -->
+                <aside class="panel-controls glass-panel p-3 d-flex flex-column gap-3">
+                    <div class="text-center d-none d-lg-block">
+                        <img src="img/lateral-1.png" alt="Mascota serpiente" class="side-mascot img-fluid">
+                    </div>
+
+                    <div id="turn-banner" class="turn-banner">
+                        <img id="turn-pawn" src="img/ficha1.png" alt="Ficha activa">
+                        <div class="min-w-0">
+                            <div class="small text-warning fw-bold text-uppercase" style="font-size: 0.7rem;">Turno actual</div>
+                            <div id="turn-player-name" class="fw-bold text-truncate">Jugador 1</div>
+                            <div id="turn-status" class="small text-info">¡Listo para tirar!</div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-12 ibic-cara">
-                            <img src="img/dado-1.png" id="cara-1" alt="" >
+
+                    <div class="dice-arena">
+                        <div id="dice-box" class="dice-box">
+                            <img id="cara-1" src="img/dado-1.png" alt="Cara del dado">
+                        </div>
+                        <div id="dice-result-label" class="small text-light-emphasis mt-2 fw-semibold text-white-50">
+                            Pulsa TIRAR o la tecla Espacio
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-12 boton-tirar">
-                            <button class="bn-tirar" onclick="dado()">TIRAR</button>
+
+                    <button id="btn-roll" type="button" class="bn-tirar">
+                        🎲 TIRAR
+                    </button>
+
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="panel-heading">Bitácora</span>
+                            <span class="small text-white-50">Rebote en 100</span>
+                        </div>
+                        <div id="event-log" class="event-log" aria-live="polite"></div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <footer class="pie">
+            <div class="container">
+                <p class="mb-0">Jesús Carvajal &amp; Óscar Muñoz · Institución Educativa María Auxiliadora (Íquira - Huila)</p>
+                <p class="mb-0 small opacity-75">&copy; 2022 · Edición Remaster</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal: Configuración de Jugadores y Modo CPU -->
+    <div class="modal fade remaster-modal" id="setupModal" tabindex="-1" aria-labelledby="setupModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold text-warning" id="setupModalLabel">🎲 Configurar Partida</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <div class="small text-white-50 fw-bold mb-2">Modos rápidos</div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" class="btn btn-sm btn-outline-info preset-btn" data-preset="1v1cpu">👤 1 vs 🤖 CPU</button>
+                            <button type="button" class="btn btn-sm btn-outline-info preset-btn" data-preset="1v3cpu">👤 1 vs 🤖 3 CPU</button>
+                            <button type="button" class="btn btn-sm btn-outline-warning preset-btn" data-preset="2p">👥 2 Jugadores</button>
+                            <button type="button" class="btn btn-sm btn-outline-warning preset-btn" data-preset="4p">👥 4 Jugadores</button>
                         </div>
                     </div>
+
+                    <div id="setup-slots" class="d-flex flex-column gap-2 mb-3"></div>
+
+                    <div class="d-flex align-items-center justify-content-between p-2 rounded-3 bg-dark border border-secondary">
+                        <label for="cpu-speed-select" class="small fw-bold mb-0">⚡ Velocidad de animación / CPU</label>
+                        <select id="cpu-speed-select" class="form-select form-select-sm bg-dark text-light border-info w-auto">
+                            <option value="normal" selected>Normal</option>
+                            <option value="fast">Rápida</option>
+                        </select>
+                    </div>
+
+                    <div id="setup-error" class="alert alert-danger py-2 px-3 small mt-3 mb-0 d-none">
+                        Debes activar al menos 2 participantes para iniciar la partida.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                    <button id="btn-start-match" type="button" class="btn btn-warning fw-bold px-4">▶ Comenzar partida</button>
                 </div>
             </div>
         </div>
-      </div>
-   </div>
-   <footer class="pie">
-      <div class="col-12">
-       <p>JESUS CARVAJA & Oscar Muños</p>
-       <p>Institución Educativa Maria Auxiliadora</p>
-       <p>Iquira-Huila</p>
-       <p>&copy; 2022</p>
-      </div>
-   </footer>
+    </div>
 
-   
+    <!-- Modal: Reglas rápidas dentro del juego -->
+    <div class="modal fade remaster-modal" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold text-warning" id="helpModalLabel">📖 Reglas del Tablero</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body small">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="p-3 rounded-3 bg-dark border border-secondary h-100">
+                                <h6 class="fw-bold text-warning">🎯 Meta y regla de rebote (100)</h6>
+                                <p class="mb-2">Gana el primero en caer <strong>exactamente</strong> en la casilla 100.</p>
+                                <p class="mb-0 text-white-50">Si te pasas (por ejemplo, estás en 97 y sacas 6), avanzas 3 hasta 100 y rebotas 3 hacia atrás hasta la casilla 97 (activando el efecto de la casilla donde caigas).</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 rounded-3 bg-dark border border-secondary h-100">
+                                <h6 class="fw-bold text-success">🪜 Escaleras y 🐍 Serpientes</h6>
+                                <ul class="mb-0 ps-3">
+                                    <li><strong>Escaleras (suben):</strong> 6→50, 20→40, 46→64, 71→93.</li>
+                                    <li><strong>Serpientes (bajan):</strong> 31→7, 43→18, 66→36, 84→41.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="p-3 rounded-3 bg-dark border border-secondary">
+                                <h6 class="fw-bold text-info mb-2">✨ Casillas especiales de colores</h6>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="tile-pill tile-pill-red">Roja (3): +10</span>
+                                    <span class="tile-pill tile-pill-coral">Naranja (22, 62, 77): +5</span>
+                                    <span class="tile-pill tile-pill-sky">Azul clara (70, 97): -5</span>
+                                    <span class="tile-pill tile-pill-blue">Azul oscura (30, 68, 92): -10</span>
+                                    <span class="tile-pill tile-pill-black border border-warning">Negra (48, 80, 99): Vuelve al 1</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <a href="ayuda.html" class="btn btn-outline-info btn-sm">Ver guía ilustrada completa</a>
+                    <button type="button" class="btn btn-warning btn-sm fw-bold" data-bs-dismiss="modal">¡Entendido!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Victoria -->
+    <div class="modal fade remaster-modal" id="victoryModal" tabindex="-1" aria-labelledby="victoryModalLabel" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center">
+                <div class="modal-header justify-content-center border-0 pb-0">
+                    <span class="badge-remaster">🏆 ¡TENEMOS GANADOR!</span>
+                </div>
+                <div class="modal-body pt-3">
+                    <img id="victory-pawn" src="img/ficha1.png" alt="Ficha ganadora" style="height: 82px;" class="mb-2">
+                    <h3 id="victory-title" class="fw-black text-warning mb-1">¡Jugador 1 ha ganado!</h3>
+                    <p id="victory-subtitle" class="text-white-50 small mb-3"></p>
+                    <div id="victory-stats" class="row g-2 text-start"></div>
+                </div>
+                <div class="modal-footer justify-content-center gap-2">
+                    <button id="btn-rematch" type="button" class="btn btn-warning fw-bold px-4">🔄 Revancha</button>
+                    <button id="btn-change-players" type="button" class="btn btn-outline-info fw-bold">👥 Cambiar jugadores</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

@@ -1,155 +1,171 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AYUDA</title>
-    <link rel="stylesheet" href="css/estilos.css">
-    <link rel="stylesheet" href="bootstrap/css/bootstrap.css">
+    <title>Ayuda — Serpientes y Escaleras</title>
     <link rel="icon" href="img/objetivo.icon">
-    <script src="bootstrap/js/bootstrap.bundle.js"></script>
-    <script src="bootstrap/js/bootstrap.js"></script>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script defer src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script defer src="js/config.js"></script>
+    <script defer src="js/audio.js"></script>
+    <script defer src="js/home.js"></script>
 </head>
-<body onclick="musica.play();">
-    <div class="container-xxl">
-        <a href="index.html"><img src="img/casa.png" alt="icono-inicio" class="icono-inicio"></a>
-        <div class="container caja-principal">
-            <div class="col-12 titulo">
-                <h1>¡HOLA, AQUI TE AYUDAMOS!</h1>
+<body class="page-help">
+    <div class="help-backdrop">
+        <header class="container-xl py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <a href="index.html" class="btn-icon-nav" title="Volver al inicio">
+                    <img src="img/casa.png" alt="Inicio">
+                    <span>Inicio</span>
+                </a>
+                <a href="juego.html" class="btn-audio-pill btn-audio-accent text-decoration-none">
+                    <span>▶ Ir al tablero</span>
+                </a>
             </div>
-        </div>
-        <div class="container caja-principal">
-            <div class="col-12">
-                <div class="row">
-                    <div class="col-6 border-right">
-                        <div class="col-12">
-                            <div class="row">
-                                <div class="col-12 borde-botton">
-                                    <p class="introduccion-ayuda">
-                                        El mapa del juego cuenta con 100 casillas, las cuales deben ser recorridas, por cuatro jugadores. Durante el procceso 
-                                        se encuentran algunas casillas con colores diferentes estas tienes unas ventajas y desventajas que marcaran el avanze del jugador.
-                                    </p>
-                                    <img src="img/mapa.png" alt="Mapa de escaleras y serpietes" class="imagen-mapa">
-                                </div>
-                            </div>
+            <button id="home-music-btn" type="button" class="btn-audio-pill" title="Activar o pausar música">
+                <span class="audio-icon" aria-hidden="true">🎵</span>
+                <span class="audio-label">Música</span>
+            </button>
+        </header>
 
-                            <div class="col-12 seccion-iz">
-                                <div class="row">
-                                    <div class="col-6">
-                                        <div class="col-12 ajuste">
-                                            <h3 class="sub-casillas">Casilla roja</h3>
-                                        </div>
-                                        <div class="col-12 row text-justifi">
-                                            <p>
-                                                Con esta de suguro tendras demaciada ventaja ya que te ayudara a avanzar 10 casilla como sin nada,
-                                                dejando atras a tus oponentes
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div class="col-6">
-                                        <figure class="ayu-casillaNg">
-                                            <img src="img/mapaPrincipio.png" alt="">
-                                        </figure>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                       
-                    </div>
-                    <div class="col-6 ">
-                        <div class="col-12 borde-botton">
-                            <div class="row">
-                                <div class="col-6">
-                                    <div class="col-12 ajuste">
-                                        <h3 class="sub-casillas">Casilla Negra</h3>
-                                    </div>
-                                    <div class="col-12 row text-justifi">
-                                        <p>Como se puede apreciar en la imagen una vez lleguen a los números 48, 80, y 99 este los enviaran a la primera casilla. Comenzado de nuevo el proceso del jugador
-                    
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="col-6">
-                                    <figure class="ayu-casillaNg">
-                                        <img src="img/mapaPrincipio.png" alt="">
-                                    </figure>
-                                </div>
-                            </div>
+        <main class="container-xl pb-4">
+            <section class="help-card p-4 mb-4 text-center">
+                <span class="badge-remaster mb-2 d-inline-block">GUÍA OFICIAL DEL JUEGO</span>
+                <h1 class="help-title mb-2">¡Hola, aquí te ayudamos!</h1>
+                <p class="help-lead mx-auto mb-0">
+                    Recorre las <strong>100 casillas</strong> del tablero con hasta <strong>4 jugadores</strong> (humanos o CPU).
+                    Usa las escaleras y casillas de impulso a tu favor, evita las serpientes y trampas, ¡y sé el primero en caer exactamente en la casilla 100!
+                </p>
+            </section>
+
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="help-card p-3 p-md-4 h-100 d-flex flex-column gap-3">
+                        <h2 class="h5 fw-bold mb-0">🗺️ Mapa y reglas clave</h2>
+                        <img src="img/mapa.png" alt="Mapa de Serpientes y Escaleras" class="img-fluid rounded-3 border border-2 border-dark">
+
+                        <div class="rule-box">
+                            <h3 class="h6 fw-bold mb-1">🎯 Regla de rebote en la casilla 100</h3>
+                            <p class="small mb-0">
+                                Para ganar debes caer exactamente en la <strong>casilla 100</strong>. Si sacas más puntos de los necesarios,
+                                avanzas hasta el 100 y <strong>rebotas hacia atrás</strong> las casillas sobrantes
+                                (por ejemplo: si estás en 97 y sacas 6, llegas a 100 y retrocedes 3 hasta la casilla 97).
+                            </p>
                         </div>
 
-                        <div class="col-12 borde-botton">
-                            <div class="row">
-                                <div class="col-6">
-                                    <div class="col-12 ajuste">
-                                        <h3 class="sub-casillas">Casilla azul oscura</h3>
-                                    </div>
-                                    <div class="col-12 row text-justifi">
-                                        <p>Una vez el jugador llegue a la casilla 92, 68 y 30 tendrá una desventaja y es que retrocederán 10 casillas, que atrasaran 
-                                            el avance del jugador, dándole la oportunidad a que su rival avance
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="col-6">
-                                    <figure class="ayu-casillaNg">
-                                        <img src="img/mapa-10.png" alt="">
-                                    </figure>
-                                </div>
-                            </div>
+                        <div class="rule-box">
+                            <h3 class="h6 fw-bold mb-1">🪜 Escaleras y 🐍 Serpientes</h3>
+                            <ul class="small mb-0 ps-3">
+                                <li><strong>Escaleras (subes):</strong> 6 → 50, 20 → 40, 46 → 64, 71 → 93.</li>
+                                <li><strong>Serpientes (bajas):</strong> 31 → 7, 43 → 18, 66 → 36, 84 → 41.</li>
+                            </ul>
                         </div>
 
-                        <div class="col-12 borde-botton">
-                            <div class="row">
-                                <div class="col-6">
-                                    <div class="col-12 ajuste">
-                                        <h3 class="sub-casillas">Casilla azul clara</h3>
-                                    </div>
-                                    <div class="col-12 row text-justifi">
-                                        <p>
-                                            Estas casillas fuero diseñadas para una desventaja de más, ya que hace que el jugador tenga un retroceso de cinco casillas menos
-                                            asi que ten mucha suerte!
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="col-6">
-                                    <figure class="ayu-casillaNg">
-                                        <img src="img/mapa-5.png" alt="">
-                                    </figure>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12 borde-botton">
-                            <div class="row">
-                                <div class="col-6">
-                                    <div class="col-12 ajuste">
-                                        <h3 class="sub-casillas">Casilla color rosa</h3>
-                                    </div>
-                                    <div class="col-12 row text-justifi">
-                                        <p>
-                                            ¡vaya! Que pensabas que el juego solo tenía desventajas, pues las casillas 77, 62 y 22 tienen algo que te va gustar
-                                            con ella puede avanzar 5 recuadros, esto van a ser parte de tu victoria. 
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="col-6">
-                                    <figure class="ayu-casillaNg">
-                                        <img src="img/mapa+5.png" alt="">
-                                    </figure>
-                                </div>
-                            </div>
+                        <div class="rule-box">
+                            <h3 class="h6 fw-bold mb-1">⌨️ Controles rápidos</h3>
+                            <p class="small mb-0">
+                                Pulsa el botón <strong>TIRAR</strong> o la tecla <kbd>Espacio</kbd> cuando sea tu turno.
+                                En partidas contra la <strong>CPU</strong>, los bots lanzan automáticamente.
+                            </p>
                         </div>
                     </div>
                 </div>
+
+                <div class="col-lg-7">
+                    <div class="d-flex flex-column gap-3">
+                        <article class="help-card p-3">
+                            <div class="row g-3 align-items-center">
+                                <div class="col-sm-7">
+                                    <span class="tile-pill tile-pill-red mb-2">+10 CASILLAS</span>
+                                    <h3 class="h5 fw-bold mb-1">Casilla roja (3)</h3>
+                                    <p class="small mb-0">
+                                        Te da una gran ventaja inicial: al caer aquí avanzas automáticamente <strong>10 casillas</strong>
+                                        (de la 3 a la 13), dejando atrás a tus oponentes.
+                                    </p>
+                                </div>
+                                <div class="col-sm-5">
+                                    <img src="img/mapa+10.png" alt="Casilla roja +10" class="img-fluid rounded-3 border border-2 border-dark">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="help-card p-3">
+                            <div class="row g-3 align-items-center">
+                                <div class="col-sm-7">
+                                    <span class="tile-pill tile-pill-coral mb-2">+5 CASILLAS</span>
+                                    <h3 class="h5 fw-bold mb-1">Casilla naranja / coral (22, 62, 77)</h3>
+                                    <p class="small mb-0">
+                                        ¡No todo son trampas! Si caes en las casillas <strong>22, 62 o 77</strong> recibes un impulso
+                                        y avanzas <strong>5 casillas</strong> hacia la victoria.
+                                    </p>
+                                </div>
+                                <div class="col-sm-5">
+                                    <img src="img/mapa+5.png" alt="Casilla impulso +5" class="img-fluid rounded-3 border border-2 border-dark">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="help-card p-3">
+                            <div class="row g-3 align-items-center">
+                                <div class="col-sm-7">
+                                    <span class="tile-pill tile-pill-sky mb-2">-5 CASILLAS</span>
+                                    <h3 class="h5 fw-bold mb-1">Casilla azul clara (70, 97)</h3>
+                                    <p class="small mb-0">
+                                        Trampa de retroceso corto: al caer en la <strong>70 o 97</strong> retrocedes
+                                        <strong>5 casillas</strong>. ¡Cuidado al rebotar cerca del 100!
+                                    </p>
+                                </div>
+                                <div class="col-sm-5">
+                                    <img src="img/mapa-5.png" alt="Casilla azul clara -5" class="img-fluid rounded-3 border border-2 border-dark">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="help-card p-3">
+                            <div class="row g-3 align-items-center">
+                                <div class="col-sm-7">
+                                    <span class="tile-pill tile-pill-blue mb-2">-10 CASILLAS</span>
+                                    <h3 class="h5 fw-bold mb-1">Casilla azul oscura (30, 68, 92)</h3>
+                                    <p class="small mb-0">
+                                        Desventaja fuerte: al caer en la <strong>30, 68 o 92</strong> retrocedes
+                                        <strong>10 casillas</strong>, dándole una gran oportunidad a tus rivales.
+                                    </p>
+                                </div>
+                                <div class="col-sm-5">
+                                    <img src="img/mapa-10.png" alt="Casilla azul oscura -10" class="img-fluid rounded-3 border border-2 border-dark">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="help-card p-3">
+                            <div class="row g-3 align-items-center">
+                                <div class="col-sm-7">
+                                    <span class="tile-pill tile-pill-black mb-2">VUELVE AL INICIO</span>
+                                    <h3 class="h5 fw-bold mb-1">Casilla negra (48, 80, 99)</h3>
+                                    <p class="small mb-0">
+                                        La trampa más temida del tablero: si caes en la <strong>48, 80 o 99</strong>,
+                                        vuelves inmediatamente a la <strong>casilla 1</strong> para comenzar de nuevo.
+                                    </p>
+                                </div>
+                                <div class="col-sm-5">
+                                    <img src="img/mapaPrincipio.png" alt="Casilla negra volver al inicio" class="img-fluid rounded-3 border border-2 border-dark">
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
             </div>
-        </div>
+        </main>
+
+        <footer class="pie">
+            <div class="container">
+                <p class="mb-0">Jesús Carvajal &amp; Óscar Muñoz · Institución Educativa María Auxiliadora (Íquira - Huila)</p>
+                <p class="mb-0 small opacity-75">&copy; 2022 · Remasterizado</p>
+            </div>
+        </footer>
     </div>
-    <footer class="pie">
-        <div class="col-12"> 
-         <p>JESUS CARVAJA & Oscar Muños</p>
-         <p>Institución Educativa Maria Auxiliadora</p>
-         <p>Iquira-Huila</p>
-         <p>&copy; 2022</p>
-        </div>
-     </footer>
 </body>
 </html>

@@ -1,42 +1,77 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JUEGA UNA NUEVA DIVERSION</title>
-    <link rel="stylesheet" href="bootstrap/css/bootstrap.css">
+    <title>Serpientes y Escaleras — Remaster</title>
+    <link rel="icon" href="img/objetivo.icon">
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="css/estilos.css">
-    <script src="bootstrap/js/bootstrap.bundle.js"></script>
-    <script src="bootstrap/js/bootstrap.js"></script>
-    <script src="js/script.js"></script>
+    <script defer src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script defer src="js/config.js"></script>
+    <script defer src="js/audio.js"></script>
+    <script defer src="js/home.js"></script>
 </head>
-<body >
-    <div class="container" onclick="musica.play();">
-        <div class="col-12 row portada">
-            <div class="col-3">
-                <figure class="subimagen">
-                    <img src="img/dragon-1.png" alt="">
+<body class="page-home">
+    <div class="home-backdrop">
+        <header class="home-topbar container-xl d-flex justify-content-between align-items-center py-3">
+            <span class="badge-remaster">EDICIÓN REMASTER</span>
+            <div class="d-flex align-items-center gap-2">
+                <button id="home-music-btn" type="button" class="btn-audio-pill" title="Activar o pausar música">
+                    <span class="audio-icon" aria-hidden="true">🎵</span>
+                    <span class="audio-label">Música</span>
+                </button>
+                <a href="ayuda.html" class="btn-audio-pill text-decoration-none" title="Cómo jugar">
+                    <span aria-hidden="true">❓</span>
+                    <span>Ayuda</span>
+                </a>
+            </div>
+        </header>
+
+        <main class="container-xl home-stage d-flex flex-column align-items-center justify-content-center">
+            <div class="hero-showcase w-100">
+                <figure class="hero-dragon hero-dragon-left mb-0">
+                    <img src="img/dragon-1.png" alt="Dragón guardián izquierdo" class="img-fluid">
+                </figure>
+
+                <div class="hero-center text-center">
+                    <figure class="hero-title-wrap mb-3">
+                        <img src="img/portada-juego.png" alt="Serpientes y Escaleras" class="img-fluid hero-title-img">
+                    </figure>
+                    <p class="hero-subtitle mb-4">
+                        Lanza el dado, esquiva las serpientes, aprovecha las casillas mágicas y conquista la casilla 100 contra tus amigos o frente a la CPU.
+                    </p>
+
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="juego.html" id="btn-play-main" class="boton-jugar text-decoration-none">
+                            <span>▶ JUGAR AHORA</span>
+                        </a>
+                        <a href="juego.html?modo=cpu" id="btn-play-cpu" class="boton-secundario text-decoration-none">
+                            <span>🤖 PARTIDA RÁPIDA VS CPU</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-features mt-4 d-flex flex-wrap justify-content-center gap-2">
+                        <span class="feature-chip">🎲 1 a 4 Jugadores</span>
+                        <span class="feature-chip">🤖 Modo CPU</span>
+                        <span class="feature-chip">⚡ Regla de Rebote en 100</span>
+                        <span class="feature-chip">🔊 Efectos y Música</span>
+                    </div>
+                </div>
+
+                <figure class="hero-dragon hero-dragon-right mb-0">
+                    <img src="img/dragon-2.png" alt="Dragón guardián derecho" class="img-fluid">
                 </figure>
             </div>
-            <div class="col-6 subportada">
-                <figure>
-                    <img src="img/portada-juego.png" alt="portada">
-                </figure>
+        </main>
+
+        <footer class="pie">
+            <div class="container">
+                <p class="mb-0">Jesús Carvajal &amp; Óscar Muñoz · Institución Educativa María Auxiliadora (Íquira - Huila)</p>
+                <p class="mb-0 small opacity-75">&copy; 2022 · Remasterizado con HTML5, CSS3, Bootstrap 5 y JavaScript</p>
             </div>
-            <div class="col-3 subimagen-2">
-                <figure>
-                    <img src="img/dragon-2.png" alt="">
-                </figure>
-            </div>
-        </div>
-        <div class="col-12 row capa-color">
-             <div class="col-3"></div>
-            <div class="col-6 jugar">
-                <a href="juego.html"><button class="boton-jugar color-letra">PLAY</button></a>
-            </div>
-            <div class="col-3 error"></div>
-        </div>
+        </footer>
     </div>
 </body>
 </html>
